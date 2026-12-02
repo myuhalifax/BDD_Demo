@@ -10,11 +10,36 @@ A minimal behavior-driven (BDD) test automation demo in **C# + SpecFlow + Gherki
 
 ## Prerequisites
 
-- .NET 6 SDK or later
+- .NET 9 SDK
+- Google Chrome (only for the SeleniumDemo tests; the BDD suite uses Playwright's own Chromium)
 
-## Run it
+## Run locally
 
+Clone the repo, then from the repo root:
+
+```bash
+# One time only: install the Playwright browser used by the BDD tests
+dotnet tool install --global Microsoft.Playwright.CLI
+playwright install chromium
+
+# Run the BDD test suite
 dotnet test
+```
+
+Works the same in Visual Studio and VS Code — both run the same `dotnet test`
+command. In Visual Studio, open `BDD_Demo.csproj` (not just the folder) so
+Test Explorer picks the tests up; the SpecFlow for Visual Studio 2022
+extension is optional and only affects editing `.feature` files.
+
+Practice code in this repo:
+
+```bash
+# C# language practice (console program)
+dotnet run --project CSharpPractice
+
+# Selenium practice tests (needs Chrome; ChromeDriver is downloaded automatically)
+dotnet test SeleniumDemo
+```
 
 ## Why this exists
 
