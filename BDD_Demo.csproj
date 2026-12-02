@@ -28,4 +28,15 @@
     </None>
   </ItemGroup>
 
+  <!-- SeleniumDemo and CSharpPractice are separate projects with their own
+       .csproj files. Exclude them so this test project does not compile
+       their sources (SeleniumDemo needs Selenium.WebDriver, which this
+       project does not reference). -->
+  <ItemGroup>
+    <Compile Remove="SeleniumDemo/**/*.cs" />
+    <Compile Remove="CSharpPractice/**/*.cs" />
+    <None Remove="SeleniumDemo/**/*" />
+    <None Remove="CSharpPractice/**/*" />
+  </ItemGroup>
+
 </Project>
