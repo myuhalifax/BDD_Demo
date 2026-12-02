@@ -76,3 +76,10 @@ linking to step definitions, flaky login waits).
 New to Playwright? See [PLAYWRIGHT_QUICKSTART.md](PLAYWRIGHT_QUICKSTART.md)
 — core classes, locators, auto-waiting, assertions, timeouts, contexts,
 network interception, debugging, and how it compares to Selenium.
+
+## Then steps — how verification works
+
+Want to understand the `Then` module? See
+[THEN_STEPS_GUIDE.md](THEN_STEPS_GUIDE.md) — what a `Then` step does, the
+key classes and methods, a walkthrough of the real login verification code,
+and the two lessons learned from real failures.
