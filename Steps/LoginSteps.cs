@@ -44,14 +44,14 @@ namespace BDD_Demo.Steps
             // scenario down the success branch and time out.
             if (result.Contains("not"))
             {
-                // 登录失败
+                // Login failed
                 await Page.Locator(".flash.error").WaitForAsync(new LocatorWaitForOptions { Timeout = 60000 });
                 var errorMessage = await Page.TextContentAsync(".flash.error");
                 errorMessage.Should().Contain("Your username is invalid!");
             }
             else
             {
-                // 登录成功
+                // Login succeeded
                 await Page.WaitForURLAsync("**/secure", new PageWaitForURLOptions { Timeout = 60000 });
                 var successMessage = await Page.Locator(".flash.success").TextContentAsync();
                 successMessage.Should().Contain("You logged into a secure area!");
