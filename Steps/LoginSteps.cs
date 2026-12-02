@@ -39,18 +39,22 @@ namespace BDD_Demo.Steps
         [Then(@"I should (.*) the secure area")]
         public async Task ThenIShouldSeeTheSecureArea(string result)
         {
-            if (result.Contains("see"))
-            {
-                // 登录成功
-                await Page.WaitForURLAsync("**/secure");
-                var successMessage = await Page.TextContentAsync(".flash.success");
-                successMessage.Should().Contain("You logged into a secure area!");
-            }
-            else if (result.Contains("not"))
+            // NOTE: check "not" first — "not see" also contains "see",
+            // so testing for "see" first would send the failed-login
+            // scenario down the success branch and time out.
+            if (result.Contains("not"))
             {
                 // 登录失败
+                await Page.Locator(".flash.error").WaitForAsync(new LocatorWaitForOptions { Timeout = 60000 });
                 var errorMessage = await Page.TextContentAsync(".flash.error");
                 errorMessage.Should().Contain("Your username is invalid!");
+            }
+            else
+            {
+                // 登录成功
+                await Page.WaitForURLAsync("**/secure", new PageWaitForURLOptions { Timeout = 60000 });
+                var successMessage = await Page.Locator(".flash.success").TextContentAsync();
+                successMessage.Should().Contain("You logged into a secure area!");
             }
             // No browser cleanup here — Hooks.AfterScenario closes it.
         }
