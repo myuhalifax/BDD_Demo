@@ -8,6 +8,7 @@ Selenium WebDriver + C# + NUnit 演示, 和 BDD_Demo 用同一个测试网站
 - `Pages/LoginPage.cs` — Page Object Model: 定位器私有, 只暴露方法
 - `Tests/LoginTests.cs` — 3 个测试: 登录成功、登录失败、页面加载
 - `Tests/BrowserOperationsTests.cs` — 11 个常用操作: JS 滚动到底部、JS 滚动到元素、窗口切换、iframe、弹窗 Alert/Confirm/Prompt、页面 Modal、下拉框、悬停、截图
+- `Tests/ExplicitWaitTests.cs` — 显式等待专项: 等元素出现、等文字变化、等元素可点击、DefaultWait 自定义轮询 (C# 版 FluentWait)
 
 ## 怎么运行（Visual Studio）
 
