@@ -52,3 +52,10 @@ dotnet test SeleniumDemo
 ## Why this exists
 
 Built while evaluating BDD tooling (SpecFlow / Playwright) — a compact reference for structuring Gherkin features, step bindings, and test runs in a .NET pipeline. Mirrors the BDD approach (SpecFlow / Cucumber) from my professional QA work.
+
+## Troubleshooting
+
+Hit a setup problem? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — it covers
+the real issues found on a fresh machine (no Build menu, no tests in Test
+Explorer, CS0246/CS0579 errors, missing Playwright browser, feature steps not
+linking to step definitions, flaky login waits).
