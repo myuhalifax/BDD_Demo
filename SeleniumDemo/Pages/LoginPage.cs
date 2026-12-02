@@ -4,7 +4,7 @@ using OpenQA.Selenium.Support.UI;
 namespace SeleniumDemo.Pages;
 
 // Page Object Model: 一个页面一个类, 定位器私有, 对外只暴露方法
-// 面试问 "Page Object Model 为什么好" 就答这个: 页面结构改了只改这一个类, 不用改五十个测试
+// "Page Object Model 为什么好" 就答这个: 页面结构改了只改这一个类, 不用改五十个测试
 public class LoginPage
 {
     private readonly IWebDriver _driver;
@@ -19,7 +19,7 @@ public class LoginPage
     public LoginPage(IWebDriver driver)
     {
         _driver = driver;
-        // 显式等待 10 秒: 面试标准答案 - 用 explicit wait, 不用 Thread.Sleep
+        // 显式等待 10 秒: 标准做法是用 explicit wait, 不用 Thread.Sleep
         _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
     }
 

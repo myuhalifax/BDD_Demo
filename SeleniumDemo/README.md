@@ -7,6 +7,7 @@ Selenium WebDriver + C# + NUnit 演示, 和 BDD_Demo 用同一个测试网站
 
 - `Pages/LoginPage.cs` — Page Object Model: 定位器私有, 只暴露方法
 - `Tests/LoginTests.cs` — 3 个测试: 登录成功、登录失败、页面加载
+- `Tests/BrowserOperationsTests.cs` — 11 个常用操作: JS 滚动到底部、JS 滚动到元素、窗口切换、iframe、弹窗 Alert/Confirm/Prompt、页面 Modal、下拉框、悬停、截图
 
 ## 怎么运行（Visual Studio）
 
@@ -14,7 +15,7 @@ Selenium WebDriver + C# + NUnit 演示, 和 BDD_Demo 用同一个测试网站
 2. Test → Run All Tests
 3. Selenium 4.6+ 自带 Selenium Manager, 会自动下载匹配的 ChromeDriver, 不用手动装
 
-## 面试要点
+## 要点
 
 - 显式等待: `WebDriverWait` + `ExpectedConditions`, 不用 `Thread.Sleep`
 - flaky 测试先查三样: 等待 → 定位器 → 测试数据
