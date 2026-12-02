@@ -16,11 +16,11 @@ namespace CSharpPractice
         static async Task Main(string[] args)
         {
             Section("1. 变量、类型、字符串插值");
-            int age = 50;                     // 值类型
-            double salary = 35.5;             // 浮点数
+            int age = 30;                     // 值类型
+            double salary = 40.0;             // 浮点数
             bool isRemote = true;             // 布尔
-            string name = "Derek";            // 引用类型
-            var city = "Halifax";             // var 由编译器推断类型
+            string name = "Alex";            // 引用类型
+            var city = "Toronto";             // var 由编译器推断类型
             const int HoursPerWeek = 40;      // 常量, 不能改
             Console.WriteLine($"Hi, I'm {name}, {age} years old, live in {city}.");
             Console.WriteLine($"Remote: {isRemote}, Rate: ${salary}/hr x {HoursPerWeek}h");
@@ -84,11 +84,11 @@ namespace CSharpPractice
             Console.WriteLine($"Add(3, 4) = {Add(3, 4)}");
             Console.WriteLine($"Add(3, 4, 5) = {Add(3, 4, 5)} (重载: 同名方法, 参数不同)");
             Console.WriteLine($"Greet() = {Greet()}");
-            Console.WriteLine($"Greet(\"Emma\") = {Greet("Emma")} (可选参数有默认值)");
+            Console.WriteLine($"Greet(\"Sara\") = {Greet("Sara")} (可选参数有默认值)");
 
             Section("7. 面向对象 OOP: 封装 / 继承 / 多态 / 抽象");
-            var tester = new Tester("Derek", 8);       // 派生类
-            var manager = new QaManager("Emma", 10);   // 另一个派生类
+            var tester = new Tester("Alex", 8);       // 派生类
+            var manager = new QaManager("Sara", 10);   // 另一个派生类
             tester.Introduce();                        // 多态: 同一个方法名, 不同表现
             manager.Introduce();
             Console.WriteLine($"Tester level: {tester.Level} (封装: 字段私有, 属性公开)");
