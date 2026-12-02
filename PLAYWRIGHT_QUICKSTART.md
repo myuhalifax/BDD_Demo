@@ -51,9 +51,9 @@ var context = await browser.NewContextAsync();
 var page = await context.NewPageAsync();
 
 await page.GotoAsync("https://the-internet.herokuapp.com/login");
-await page.FillAsync("#username", "tomsmith");
-await page.FillAsync("#password", "SuperSecretPassword!");
-await page.ClickAsync("button[type='submit']");
+await page.Locator("#username").FillAsync("tomsmith");
+await page.Locator("#password").FillAsync("SuperSecretPassword!");
+await page.Locator("button[type='submit']").ClickAsync();
 await page.WaitForURLAsync("**/secure");
 ```
 
@@ -83,8 +83,11 @@ stable, enabled, receiving events. There is no need for explicit waits in
 most cases.
 
 ```csharp
-await page.ClickAsync("button[type='submit']"); // waits for the button first
-await page.FillAsync("#username", "tomsmith");  // waits, clears, then types
+// Locator-first: find the element, then act on it.
+// (The page-level shortcuts like page.ClickAsync(selector) still exist,
+// but locator-first is the current recommended style.)
+await page.Locator("button[type='submit']").ClickAsync(); // waits for the button first
+await page.Locator("#username").FillAsync("tomsmith");    // waits, clears, then types
 ```
 
 When an explicit wait is needed, wait for a state, not a fixed sleep:
@@ -103,14 +106,14 @@ number-one cause of flaky tests.
 
 ```csharp
 await page.GotoAsync(url);
-await page.ClickAsync(selector);
-await page.DblClickAsync(selector);
-await page.FillAsync(selector, "text");              // input / textarea
-await page.CheckAsync(selector);                     // checkbox / radio
-await page.UncheckAsync(selector);
-await page.SelectOptionAsync(selector, "Option 2");  // <select> dropdown
-await page.PressAsync(selector, "Enter");
-await page.HoverAsync(selector);
+await page.Locator("button[type='submit']").ClickAsync();
+await page.Locator("button[type='submit']").DblClickAsync();
+await page.Locator("#username").FillAsync("text");              // input / textarea
+await page.Locator("input[type='checkbox']").CheckAsync();      // checkbox / radio
+await page.Locator("input[type='checkbox']").UncheckAsync();
+await page.Locator("#dropdown").SelectOptionAsync("Option 2");  // <select> dropdown
+await page.Locator("#username").PressAsync("Enter");
+await page.Locator(".figure img").HoverAsync();
 await page.ScreenshotAsync(new() { Path = "shot.png" });
 
 string text = await page.Locator(selector).TextContentAsync();

@@ -31,9 +31,9 @@ namespace BDD_Demo.Steps
             _scenarioContext.Set(username, "Username");
             _scenarioContext.Set(password, "Password");
 
-            await Page.FillAsync("#username", username);
-            await Page.FillAsync("#password", password);
-            await Page.ClickAsync("button[type='submit']");
+            await Page.Locator("#username").FillAsync(username);
+            await Page.Locator("#password").FillAsync(password);
+            await Page.Locator("button[type='submit']").ClickAsync();
         }
 
         [Then(@"I should (.*) the secure area")]
