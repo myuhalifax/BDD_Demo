@@ -10,8 +10,16 @@ A minimal behavior-driven (BDD) test automation demo in **C# + SpecFlow + Gherki
 
 ## Prerequisites
 
-- .NET 9 SDK
-- Google Chrome (only for the SeleniumDemo tests; the BDD suite uses Playwright's own Chromium)
+Clone and run — nothing else to install by hand:
+
+- **.NET 9 SDK** (install once from [dotnet.microsoft.com/download](https://dotnet.microsoft.com/download); check with `dotnet --version`)
+- **Nothing else.** On the first build, NuGet packages (SpecFlow, Playwright, NUnit) download automatically. The Playwright browser is installed once with the command below.
+
+You do **not** need:
+
+- No SpecFlow Visual Studio extension (optional; only adds syntax highlighting for `.feature` files)
+- No WebDriver / ChromeDriver install (SeleniumDemo downloads its driver automatically; the BDD suite uses Playwright, not Selenium)
+- No Google Chrome for the BDD tests (Playwright brings its own Chromium; Chrome is only needed for the SeleniumDemo tests)
 
 ## Run locally
 
