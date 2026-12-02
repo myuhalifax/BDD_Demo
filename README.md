@@ -8,6 +8,17 @@ A minimal behavior-driven (BDD) test automation demo in **C# + SpecFlow + Gherki
 - `Steps/` — C# step definitions binding Gherkin steps to automation code
 - `BDD_Demo.csproj` — .NET project wired for SpecFlow + NUnit execution
 
+## Tech stack
+
+- .NET 9 + C#
+- SpecFlow 3.9.58 — BDD framework, Gherkin scenarios
+- SpecFlow.NUnit 3.9.58 — SpecFlow runner for NUnit
+- NUnit 3.14.0 — test framework
+- Microsoft.Playwright 1.55.0 — browser automation (Chromium)
+- FluentAssertions 6.10.0 — assertions
+- Microsoft.NET.Test.Sdk 17.6.0 — test platform
+- Test site: `the-internet.herokuapp.com`
+
 ## Prerequisites
 
 Clone and run — nothing else to install by hand:
