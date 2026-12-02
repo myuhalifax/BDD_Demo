@@ -70,3 +70,9 @@ Hit a setup problem? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — it covers
 the real issues found on a fresh machine (no Build menu, no tests in Test
 Explorer, CS0246/CS0579 errors, missing Playwright browser, feature steps not
 linking to step definitions, flaky login waits).
+
+## Playwright quick start
+
+New to Playwright? See [PLAYWRIGHT_QUICKSTART.md](PLAYWRIGHT_QUICKSTART.md)
+— core classes, locators, auto-waiting, assertions, timeouts, contexts,
+network interception, debugging, and how it compares to Selenium.
