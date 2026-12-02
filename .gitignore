@@ -399,3 +399,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# SpecFlow generated code-behind - regenerated at build time, do not commit
+*.feature.cs

@@ -1,23 +1,23 @@
 # Selenium Demo
 
-Selenium WebDriver + C# + NUnit 演示, 和 BDD_Demo 用同一个测试网站
-(the-internet.herokuapp.com/login), 方便对照 Playwright 的写法。
+Selenium WebDriver + C# + NUnit demo, using the same test site as BDD_Demo
+(the-internet.herokuapp.com/login), so you can compare it with the Playwright approach.
 
-## 结构
+## Structure
 
-- `Pages/LoginPage.cs` — Page Object Model: 定位器私有, 只暴露方法
-- `Tests/LoginTests.cs` — 3 个测试: 登录成功、登录失败、页面加载
-- `Tests/BrowserOperationsTests.cs` — 11 个常用操作: JS 滚动到底部、JS 滚动到元素、窗口切换、iframe、弹窗 Alert/Confirm/Prompt、页面 Modal、下拉框、悬停、截图
-- `Tests/ExplicitWaitTests.cs` — 显式等待专项: 等元素出现、等文字变化、等元素可点击、DefaultWait 自定义轮询 (C# 版 FluentWait)
+- `Pages/LoginPage.cs` — Page Object Model: locators are private, only methods are exposed
+- `Tests/LoginTests.cs` — 3 tests: successful login, failed login, page load
+- `Tests/BrowserOperationsTests.cs` — 11 common operations: JS scroll to bottom, JS scroll to element, window switching, iframe, Alert/Confirm/Prompt dialogs, in-page modal, dropdown, hover, screenshot
+- `Tests/ExplicitWaitTests.cs` — explicit waits: wait for an element to appear, wait for text to change, wait for an element to be clickable, DefaultWait with custom polling (the C# version of FluentWait)
 
-## 怎么运行（Visual Studio）
+## How to run (Visual Studio)
 
-1. 打开 `SeleniumDemo.csproj`
+1. Open `SeleniumDemo.csproj`
 2. Test → Run All Tests
-3. Selenium 4.6+ 自带 Selenium Manager, 会自动下载匹配的 ChromeDriver, 不用手动装
+3. Selenium 4.6+ ships Selenium Manager, which downloads the matching ChromeDriver automatically — no manual install needed
 
-## 要点
+## Key points
 
-- 显式等待: `WebDriverWait` + `ExpectedConditions`, 不用 `Thread.Sleep`
-- flaky 测试先查三样: 等待 → 定位器 → 测试数据
-- Page Object Model: 页面结构改了只改一个类, 不用改五十个测试
+- Explicit waits: `WebDriverWait` + `ExpectedConditions`; never use `Thread.Sleep`
+- For a flaky test, check three things in order: waits → locators → test data
+- Page Object Model: when the page structure changes, only one class changes — not fifty tests

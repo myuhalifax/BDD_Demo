@@ -3,14 +3,14 @@ using OpenQA.Selenium.Support.UI;
 
 namespace SeleniumDemo.Pages;
 
-// Page Object Model: 一个页面一个类, 定位器私有, 对外只暴露方法
-// "Page Object Model 为什么好" 就答这个: 页面结构改了只改这一个类, 不用改五十个测试
+// Page Object Model: one class per page, locators are private, only methods are exposed
+// Why Page Object Model is good — say exactly this: when the page structure changes, only this one class changes, not fifty tests
 public class LoginPage
 {
     private readonly IWebDriver _driver;
     private readonly WebDriverWait _wait;
 
-    // 定位器: 私有, 外面看不到, 只能通过方法操作
+    // Locators: private, invisible from outside, only usable through methods
     private readonly By _usernameInput = By.Id("username");
     private readonly By _passwordInput = By.Id("password");
     private readonly By _loginButton = By.CssSelector("button[type='submit']");
@@ -19,11 +19,11 @@ public class LoginPage
     public LoginPage(IWebDriver driver)
     {
         _driver = driver;
-        // 显式等待 10 秒: 标准做法是用 explicit wait, 不用 Thread.Sleep
+        // Explicit wait of 10 seconds: the standard approach is an explicit wait, not Thread.Sleep
         _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
     }
 
-    // 等元素可见再返回: Selenium 4 推荐用 lambda 写法, 不用 ExpectedConditions
+    // Wait until the element is visible, then return it: Selenium 4 recommends the lambda style instead of ExpectedConditions
     private IWebElement WaitVisible(By locator)
     {
         return _wait.Until(d =>
@@ -40,7 +40,7 @@ public class LoginPage
 
     public void Login(string username, string password)
     {
-        // 先等元素可见再操作, 这就是处理 flaky 测试的第一步
+        // Wait for the element to be visible before acting — that is the first step in fixing a flaky test
         WaitVisible(_usernameInput).SendKeys(username);
         _driver.FindElement(_passwordInput).SendKeys(password);
         _driver.FindElement(_loginButton).Click();

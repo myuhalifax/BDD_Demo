@@ -5,9 +5,9 @@ using SeleniumDemo.Pages;
 
 namespace SeleniumDemo.Tests;
 
-// Selenium + NUnit 演示: 登录成功 / 登录失败两个测试
-// 运行: 在 Visual Studio 里打开 SeleniumDemo.csproj, Test -> Run All Tests
-// 注意: Selenium 4.6+ 自带 Selenium Manager, 会自动下载匹配的 ChromeDriver, 不用手动装
+// Selenium + NUnit demo: successful-login and failed-login tests
+// Run: open SeleniumDemo.csproj in Visual Studio, Test -> Run All Tests
+// Note: Selenium 4.6+ ships Selenium Manager, which downloads the matching ChromeDriver automatically — no manual install needed
 [TestFixture]
 public class LoginTests
 {
@@ -18,7 +18,7 @@ public class LoginTests
     public void SetUp()
     {
         var options = new ChromeOptions();
-        options.AddArgument("--headless=new"); // 无头模式, 不弹窗; 想看浏览器就删掉这行
+        options.AddArgument("--headless=new"); // Headless mode, no browser window; remove this line if you want to watch the browser
         _driver = new ChromeDriver(options);
         _driver.Manage().Window.Maximize();
         _loginPage = new LoginPage(_driver);
@@ -28,13 +28,13 @@ public class LoginTests
     [TearDown]
     public void TearDown()
     {
-        _driver.Quit(); // 每个测试结束都关浏览器
+        _driver.Quit(); // Close the browser after each test
     }
 
     [Test]
     public void SuccessfulLogin_ShowsSecureAreaMessage()
     {
-        // 正确的账号密码 (the-internet.herokuapp.com 的测试账号)
+        // Valid credentials (the test account for the-internet.herokuapp.com)
         _loginPage.Login("tomsmith", "SuperSecretPassword!");
 
         string message = _loginPage.GetFlashMessage();

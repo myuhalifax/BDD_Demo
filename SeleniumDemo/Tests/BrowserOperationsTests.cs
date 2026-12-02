@@ -6,9 +6,9 @@ using OpenQA.Selenium.Support.UI;
 
 namespace SeleniumDemo.Tests;
 
-// 浏览器常用操作演示: JS 滚动、窗口切换、iframe、弹窗、下拉框、悬停、截图
-// 每个测试自己打开对应的页面, 互不依赖
-// 运行: Visual Studio 里打开 SeleniumDemo.csproj, Test -> Run All Tests
+// Demo of common browser operations: JS scrolling, window switching, iframes, dialogs, dropdowns, hover, screenshots
+// Each test opens its own page; tests are independent of each other
+// Run: open SeleniumDemo.csproj in Visual Studio, Test -> Run All Tests
 [TestFixture]
 public class BrowserOperationsTests
 {
@@ -19,7 +19,7 @@ public class BrowserOperationsTests
     public void SetUp()
     {
         var options = new ChromeOptions();
-        options.AddArgument("--headless=new"); // 无头模式; 想看浏览器就删掉这行
+        options.AddArgument("--headless=new"); // Headless mode; remove this line if you want to watch the browser
         _driver = new ChromeDriver(options);
         _driver.Manage().Window.Maximize();
     }
@@ -30,8 +30,8 @@ public class BrowserOperationsTests
         _driver.Quit();
     }
 
-    // ---------- 1. JavaScript 滚动 ----------
-    // IJavaScriptExecutor: Selenium 搞不定的滚动就交给 JS
+    // ---------- 1. JavaScript scrolling ----------
+    // IJavaScriptExecutor: hand scrolling to JS when Selenium cannot do it
     [Test]
     public void JsScroll_ScrollToBottom_LoadsMoreContent()
     {
@@ -39,9 +39,9 @@ public class BrowserOperationsTests
         var js = (IJavaScriptExecutor)_driver;
 
         int before = _driver.FindElements(By.ClassName("jscroll-added")).Count;
-        // JS 滚到底部: window.scrollTo(0, document.body.scrollHeight)
+        // Scroll to the bottom with JS: window.scrollTo(0, document.body.scrollHeight)
         js.ExecuteScript("window.scrollTo(0, document.body.scrollHeight);");
-        Thread.Sleep(2000); // 等新内容加载 (演示用; 正式代码用显式等待)
+        Thread.Sleep(2000); // Wait for new content to load (demo only; use an explicit wait in real code)
 
         int after = _driver.FindElements(By.ClassName("jscroll-added")).Count;
         Assert.That(after, Is.GreaterThan(before));
@@ -53,14 +53,14 @@ public class BrowserOperationsTests
         _driver.Navigate().GoToUrl($"{BaseUrl}/large");
         var js = (IJavaScriptExecutor)_driver;
 
-        // 把页面底部的元素滚到可见位置: scrollIntoView
+        // Scroll the element at the bottom of the page into view: scrollIntoView
         var target = _driver.FindElement(By.Id("large-table"));
         js.ExecuteScript("arguments[0].scrollIntoView(true);", target);
 
         Assert.That(target.Displayed, Is.True);
     }
 
-    // ---------- 2. 窗口 / 标签页切换 ----------
+    // ---------- 2. Window / tab switching ----------
     [Test]
     public void WindowSwitch_NewWindowOpensAndSwitchBack()
     {
@@ -69,7 +69,7 @@ public class BrowserOperationsTests
 
         _driver.FindElement(By.LinkText("Click Here")).Click();
 
-        // 等新窗口出现, 再切过去
+        // Wait for the new window to appear, then switch to it
         var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
         wait.Until(d => d.WindowHandles.Count == 2);
 
@@ -84,30 +84,30 @@ public class BrowserOperationsTests
 
         Assert.That(_driver.FindElement(By.TagName("h3")).Text, Is.EqualTo("New Window"));
 
-        // 切回原来的窗口, 关掉新窗口
+        // Switch back to the original window and close the new one
         _driver.Close();
         _driver.SwitchTo().Window(originalWindow);
         Assert.That(_driver.Title, Does.Contain("The Internet"));
     }
 
-    // ---------- 3. iframe 切换 ----------
+    // ---------- 3. iframe switching ----------
     [Test]
     public void Iframe_SwitchIntoFrameAndType()
     {
         _driver.Navigate().GoToUrl($"{BaseUrl}/iframe");
 
-        // 先切进 iframe, 再操作里面的元素
+        // Switch into the iframe first, then act on the elements inside
         _driver.SwitchTo().Frame("mce_0_ifr");
         var editor = _driver.FindElement(By.Id("tinymce"));
         editor.Clear();
         editor.SendKeys("Hello from Selenium!");
 
-        // 切回主页面
+        // Switch back to the main page
         _driver.SwitchTo().DefaultContent();
         Assert.That(_driver.FindElement(By.TagName("h3")).Text, Does.Contain("iFrame"));
     }
 
-    // ---------- 4. 弹窗 Alert ----------
+    // ---------- 4. Alert dialog ----------
     [Test]
     public void Alert_AcceptJsAlert_ShowsResult()
     {
@@ -115,7 +115,7 @@ public class BrowserOperationsTests
 
         _driver.FindElement(By.XPath("//button[text()='Click for JS Alert']")).Click();
 
-        // 切到弹窗上, 点确定
+        // Switch to the alert and accept it
         IAlert alert = _driver.SwitchTo().Alert();
         Assert.That(alert.Text, Is.EqualTo("I am a JS Alert"));
         alert.Accept();
@@ -124,7 +124,7 @@ public class BrowserOperationsTests
         Assert.That(result, Is.EqualTo("You successfully clicked an alert"));
     }
 
-    // ---------- 4b. 弹窗 Confirm: 点取消 ----------
+    // ---------- 4b. Confirm dialog: click Cancel ----------
     [Test]
     public void Alert_DismissJsConfirm_ShowsCancel()
     {
@@ -134,13 +134,13 @@ public class BrowserOperationsTests
 
         IAlert alert = _driver.SwitchTo().Alert();
         Assert.That(alert.Text, Is.EqualTo("I am a JS Confirm"));
-        alert.Dismiss(); // 点取消, 不是确定
+        alert.Dismiss(); // Click Cancel, not OK
 
         string result = _driver.FindElement(By.Id("result")).Text;
         Assert.That(result, Is.EqualTo("You clicked: Cancel"));
     }
 
-    // ---------- 4c. 弹窗 Prompt: 输入文字 ----------
+    // ---------- 4c. Prompt dialog: type text ----------
     [Test]
     public void Alert_TypeIntoJsPrompt_ShowsEnteredText()
     {
@@ -149,20 +149,20 @@ public class BrowserOperationsTests
         _driver.FindElement(By.XPath("//button[text()='Click for JS Prompt']")).Click();
 
         IAlert alert = _driver.SwitchTo().Alert();
-        alert.SendKeys("Selenium test"); // 弹窗里输入文字
+        alert.SendKeys("Selenium test"); // Type text into the prompt
         alert.Accept();
 
         string result = _driver.FindElement(By.Id("result")).Text;
         Assert.That(result, Is.EqualTo("You entered: Selenium test"));
     }
 
-    // ---------- 4d. 页面弹窗 Modal: 入场广告 ----------
+    // ---------- 4d. In-page modal: entry ad ----------
     [Test]
     public void Modal_CloseEntryAd()
     {
         _driver.Navigate().GoToUrl($"{BaseUrl}/entry_ad");
 
-        // 弹窗是页面里的 div, 不是浏览器 Alert: 等它出现再关
+        // The modal is a div on the page, not a browser Alert: wait for it to appear, then close it
         var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
         var modal = wait.Until(d => d.FindElement(By.ClassName("modal")));
         Assert.That(modal.Displayed, Is.True);
@@ -172,7 +172,7 @@ public class BrowserOperationsTests
         wait.Until(d => !d.FindElement(By.ClassName("modal")).Displayed);
     }
 
-    // ---------- 5. 下拉框 Select ----------
+    // ---------- 5. Dropdown (Select) ----------
     [Test]
     public void Dropdown_SelectByText()
     {
@@ -184,7 +184,7 @@ public class BrowserOperationsTests
         Assert.That(select.SelectedOption.Text, Is.EqualTo("Option 2"));
     }
 
-    // ---------- 6. 鼠标悬停 Actions ----------
+    // ---------- 6. Mouse hover (Actions) ----------
     [Test]
     public void Hover_MouseOverAvatar_ShowsCaption()
     {
@@ -197,7 +197,7 @@ public class BrowserOperationsTests
         Assert.That(caption.Text, Does.Contain("user1"));
     }
 
-    // ---------- 7. 截图 ----------
+    // ---------- 7. Screenshot ----------
     [Test]
     public void Screenshot_SavePngToFile()
     {

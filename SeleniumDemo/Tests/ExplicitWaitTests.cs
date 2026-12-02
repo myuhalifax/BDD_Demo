@@ -5,9 +5,9 @@ using OpenQA.Selenium.Support.UI;
 
 namespace SeleniumDemo.Tests;
 
-// 显式等待 Explicit Wait 专项演示
-// 核心规则: 用 WebDriverWait 等条件成立, 绝不用 Thread.Sleep 硬等
-// 和隐式等待的区别: 显式等待只针对某一个条件, 超时时间自己定, 更稳、更快
+// Explicit Wait deep dive
+// Core rule: use WebDriverWait until a condition is true — never hard-wait with Thread.Sleep
+// Difference from implicit waits: an explicit wait targets one specific condition, with a timeout you choose — more stable and faster
 [TestFixture]
 public class ExplicitWaitTests
 {
@@ -22,7 +22,7 @@ public class ExplicitWaitTests
         options.AddArgument("--headless=new");
         _driver = new ChromeDriver(options);
         _driver.Manage().Window.Maximize();
-        // 显式等待 10 秒, 每 500 毫秒检查一次条件
+        // Explicit wait of 10 seconds, checking the condition every 500 ms
         _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10))
         {
             PollingInterval = TimeSpan.FromMilliseconds(500)
@@ -35,14 +35,14 @@ public class ExplicitWaitTests
         _driver.Quit();
     }
 
-    // ---------- 1. 等元素出现 (最常用) ----------
+    // ---------- 1. Wait for an element to appear (most common) ----------
     [Test]
     public void WaitForElementToAppear_DynamicLoading()
     {
         _driver.Navigate().GoToUrl($"{BaseUrl}/dynamic_loading/1");
         _driver.FindElement(By.XPath("//button[text()='Start']")).Click();
 
-        // 等 #finish 里面的 h4 出现再断言, 不用 Sleep
+        // Wait for the h4 inside #finish to appear before asserting — no Sleep
         var hello = _wait.Until(d =>
         {
             var element = d.FindElement(By.CssSelector("#finish h4"));
@@ -52,7 +52,7 @@ public class ExplicitWaitTests
         Assert.That(hello!.Text, Is.EqualTo("Hello World!"));
     }
 
-    // ---------- 2. 等文字变成目标值 ----------
+    // ---------- 2. Wait for text to become the expected value ----------
     [Test]
     public void WaitForTextToChange_DynamicControls()
     {
@@ -60,12 +60,12 @@ public class ExplicitWaitTests
 
         _driver.FindElement(By.XPath("//button[text()='Remove']")).Click();
 
-        // 等提示文字变成 "It's gone!", 条件是 lambda 返回 true
+        // Wait for the message text to become "It's gone!"; the condition is a lambda returning true
         bool gone = _wait.Until(d =>
             d.FindElement(By.Id("message")).Text == "It's gone!");
         Assert.That(gone, Is.True);
 
-        // 再点 Add, 等 checkbox 重新出现
+        // Click Add again and wait for the checkbox to reappear
         _driver.FindElement(By.XPath("//button[text()='Add']")).Click();
         var checkbox = _wait.Until(d =>
         {
@@ -75,14 +75,14 @@ public class ExplicitWaitTests
         Assert.That(checkbox!.Displayed, Is.True);
     }
 
-    // ---------- 3. 等元素可点击 ----------
+    // ---------- 3. Wait for an element to be clickable ----------
     [Test]
     public void WaitForElementClickable()
     {
         _driver.Navigate().GoToUrl($"{BaseUrl}/dynamic_loading/2");
         _driver.FindElement(By.XPath("//button[text()='Start']")).Click();
 
-        // 等元素可见且可用 (Enabled), 再去点它或读它
+        // Wait until the element is visible and enabled, then click it or read it
         var hello = _wait.Until(d =>
         {
             var element = d.FindElement(By.CssSelector("#finish h4"));
@@ -92,14 +92,14 @@ public class ExplicitWaitTests
         Assert.That(hello!.Text, Is.EqualTo("Hello World!"));
     }
 
-    // ---------- 4. 自定义等待: 忽略特定异常 (FluentWait 的 C# 写法) ----------
+    // ---------- 4. Custom wait: ignore specific exceptions (FluentWait in C#) ----------
     [Test]
     public void CustomWait_IgnoreNotFoundException()
     {
         _driver.Navigate().GoToUrl($"{BaseUrl}/dynamic_loading/1");
         _driver.FindElement(By.XPath("//button[text()='Start']")).Click();
 
-        // DefaultWait 就是 C# 版的 FluentWait: 自己定轮询间隔, 忽略找不到元素的异常
+        // DefaultWait is the C# version of FluentWait: set your own polling interval and ignore element-not-found exceptions
         var fluentWait = new DefaultWait<IWebDriver>(_driver)
         {
             Timeout = TimeSpan.FromSeconds(10),

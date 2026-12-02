@@ -1,7 +1,7 @@
 // ============================================================
-// C# 知识点练习 - 控制台程序
-// 用 Visual Studio 打开 CSharpPractice.csproj,按 F5 运行
-// 每个小节演示一个知识点,运行后看控制台输出对照学习
+// C# fundamentals practice - console program
+// Open CSharpPractice.csproj in Visual Studio and press F5 to run
+// Each section demonstrates one concept; compare the console output as you learn
 // ============================================================
 using System;
 using System.Collections.Generic;
@@ -12,27 +12,27 @@ namespace CSharpPractice
 {
     class Program
     {
-        // async Main: 支持 await, 常用 async/await
+        // async Main: supports await, the usual async/await pattern
         static async Task Main(string[] args)
         {
-            Section("1. 变量、类型、字符串插值");
-            int age = 30;                     // 值类型
-            double salary = 40.0;             // 浮点数
-            bool isRemote = true;             // 布尔
-            string name = "Alex";            // 引用类型
-            var city = "Toronto";             // var 由编译器推断类型
-            const int HoursPerWeek = 40;      // 常量, 不能改
+            Section("1. Variables, types, string interpolation");
+            int age = 30;                     // Value type
+            double salary = 40.0;             // Floating-point number
+            bool isRemote = true;             // Bool
+            string name = "Alex";            // Reference type
+            var city = "Toronto";             // var: the compiler infers the type
+            const int HoursPerWeek = 40;      // Constant, cannot be changed
             Console.WriteLine($"Hi, I'm {name}, {age} years old, live in {city}.");
             Console.WriteLine($"Remote: {isRemote}, Rate: ${salary}/hr x {HoursPerWeek}h");
 
-            Section("2. 字符串操作");
+            Section("2. String operations");
             string s = "hello";
-            // 反转字符串: Reverse() 返回 IEnumerable<char>, 要 ToArray() 才能 new string
+            // Reverse a string: Reverse() returns IEnumerable<char>, so call ToArray() before new string
             string reversed = new string(s.Reverse().ToArray());
             Console.WriteLine($"Reverse of {s} is {reversed}");
             Console.WriteLine($"Contains 'ell': {s.Contains("ell")}, Length: {s.Length}");
             Console.WriteLine($"ToUpper: {s.ToUpper()}, Substring(1,3): {s.Substring(1, 3)}");
-            // 拼 JSON 请求体: 引号要转义 \" , 这是你平时自动化代码里天天做的事
+            // Build a JSON request body: escape quotes with \". Same string-building you do in automation code every day
             int id = 123;
             string json = "{\"name\": \"" + name + "\", \"id\": " + id + "}";
             Console.WriteLine($"JSON: {json}");
@@ -41,13 +41,13 @@ namespace CSharpPractice
             string[] skills = csv.Split(',');
             Console.WriteLine("Skills: " + string.Join(" | ", skills));
 
-            Section("3. 数组、List、Dictionary");
+            Section("3. Arrays, List, Dictionary");
             int[] arr = { 5, 12, 3, 20, 8 };
             var numbers = new List<int> { 5, 12, 3, 20, 8 };
-            numbers.Add(15);                  // 加一个元素
-            numbers.Remove(3);                // 删一个元素
+            numbers.Add(15);                  // Add an element
+            numbers.Remove(3);                // Remove an element
             Console.WriteLine($"List count: {numbers.Count}, Max: {numbers.Max()}, Sum: {numbers.Sum()}");
-            // Dictionary: 词频统计
+            // Dictionary: word-frequency count
             var counts = new Dictionary<string, int>();
             foreach (var word in new[] { "a", "b", "a" })
             {
@@ -57,7 +57,7 @@ namespace CSharpPractice
             foreach (var kv in counts)
                 Console.WriteLine($"Word '{kv.Key}' appears {kv.Value} time(s)");
 
-            Section("4. 循环: for / foreach / while");
+            Section("4. Loops: for / foreach / while");
             int sum = 0;
             for (int i = 0; i < numbers.Count; i++) sum += numbers[i];
             Console.WriteLine($"Sum with for loop: {sum}");
@@ -80,30 +80,30 @@ namespace CSharpPractice
             Console.WriteLine($"Any > 100? {numbers.Any(n => n > 100)}");
             Console.WriteLine($"First > 10: {numbers.First(n => n > 10)}");
 
-            Section("6. 方法: 参数、返回值、重载、可选参数");
+            Section("6. Methods: parameters, return values, overloading, optional parameters");
             Console.WriteLine($"Add(3, 4) = {Add(3, 4)}");
-            Console.WriteLine($"Add(3, 4, 5) = {Add(3, 4, 5)} (重载: 同名方法, 参数不同)");
+            Console.WriteLine($"Add(3, 4, 5) = {Add(3, 4, 5)} (Overloading: same method name, different parameters)");
             Console.WriteLine($"Greet() = {Greet()}");
-            Console.WriteLine($"Greet(\"Sara\") = {Greet("Sara")} (可选参数有默认值)");
+            Console.WriteLine($"Greet(\"Sara\") = {Greet("Sara")} (Optional parameters have default values)");
 
-            Section("7. 面向对象 OOP: 封装 / 继承 / 多态 / 抽象");
-            var tester = new Tester("Alex", 8);       // 派生类
-            var manager = new QaManager("Sara", 10);   // 另一个派生类
-            tester.Introduce();                        // 多态: 同一个方法名, 不同表现
+            Section("7. OOP: encapsulation / inheritance / polymorphism / abstraction");
+            var tester = new Tester("Alex", 8);       // Derived class
+            var manager = new QaManager("Sara", 10);   // Another derived class
+            tester.Introduce();                        // Polymorphism: same method name, different behavior
             manager.Introduce();
-            Console.WriteLine($"Tester level: {tester.Level} (封装: 字段私有, 属性公开)");
+            Console.WriteLine($"Tester level: {tester.Level} (Encapsulation: fields are private, properties are public)");
 
-            Section("8. 接口 interface + 抽象类");
-            IAutomation auto = new SeleniumTest();     // 接口引用指向实现类
+            Section("8. Interfaces + abstract classes");
+            IAutomation auto = new SeleniumTest();     // An interface reference points to the implementing class
             auto.RunTest("Login test");
-            Shape shape = new Circle(5);               // 抽象类引用指向子类
+            Shape shape = new Circle(5);               // An abstract-class reference points to the subclass
             Console.WriteLine($"Circle area: {shape.Area():F2}");
 
-            Section("9. 异常处理 try / catch / finally");
+            Section("9. Exception handling: try / catch / finally");
             try
             {
                 int zero = 0;
-                int result = 10 / zero;                // 会抛 DivideByZeroException
+                int result = 10 / zero;                // This throws DivideByZeroException
                 Console.WriteLine(result);
             }
             catch (DivideByZeroException ex)
@@ -112,20 +112,20 @@ namespace CSharpPractice
             }
             finally
             {
-                Console.WriteLine("finally 总会执行, 常用来关浏览器 / 释放资源");
+                Console.WriteLine("finally always runs — typically used to close the browser / release resources");
             }
 
-            Section("10. 空值处理: ? 和 ??");
-            string? nickname = null;                   // 可空字符串
-            string display = nickname ?? "No nickname"; // ?? : 为空时用右边的默认值
+            Section("10. Null handling: ? and ??");
+            string? nickname = null;                   // Nullable string
+            string display = nickname ?? "No nickname"; // ??: if null, use the default value on the right
             Console.WriteLine($"Nickname: {display}");
-            Console.WriteLine($"Nickname length: {nickname?.Length ?? 0} (? . 为空时不报错)");
+            Console.WriteLine($"Nickname length: {nickname?.Length ?? 0} (? . does not throw when null)");
 
-            Section("11. async / await (异步, 比如等 API 返回)");
+            Section("11. async / await (asynchronous — e.g. waiting for an API response)");
             string apiResult = await FakeApiCallAsync();
             Console.WriteLine($"API returned: {apiResult}");
 
-            Section("12. 小练习: FizzBuzz (经典练习题)");
+            Section("12. Mini exercise: FizzBuzz (a classic exercise)");
             for (int i = 1; i <= 15; i++)
             {
                 if (i % 15 == 0) Console.Write("FizzBuzz ");
@@ -135,7 +135,7 @@ namespace CSharpPractice
             }
             Console.WriteLine();
 
-            Console.WriteLine("\n全部跑完!按任意键退出...");
+            Console.WriteLine("\nAll done! Press any key to exit...");
             Console.ReadKey();
         }
 
@@ -144,14 +144,14 @@ namespace CSharpPractice
             Console.WriteLine($"\n===== {title} =====");
         }
 
-        // 方法重载: 同名, 参数个数不同
+        // Method overloading: same name, different number of parameters
         static int Add(int a, int b) => a + b;
         static int Add(int a, int b, int c) => a + b + c;
 
-        // 可选参数: 调用时可以不传
+        // Optional parameter: callers may omit it
         static string Greet(string who = "World") => $"Hello, {who}!";
 
-        // async 方法: 模拟调 API, 等 500 毫秒
+        // async method: simulates an API call with a 500 ms delay
         static async Task<string> FakeApiCallAsync()
         {
             await Task.Delay(500);
@@ -159,13 +159,13 @@ namespace CSharpPractice
         }
     }
 
-    // ===== OOP 部分 =====
+    // ===== OOP section =====
 
-    // 基类: 封装 - Name 和 Level 是公开属性, 内部字段私有
+    // Base class: encapsulation — Name and Level are public properties, internal fields are private
     class Person
     {
-        public string Name { get; set; }        // 属性 (property)
-        public int Level { get; private set; }  // private set: 外面只能读, 不能改
+        public string Name { get; set; }        // Property
+        public int Level { get; private set; }  // private set: readable from outside, not writable
 
         public Person(string name, int level)
         {
@@ -173,19 +173,19 @@ namespace CSharpPractice
             Level = level;
         }
 
-        // virtual: 允许子类重写 (多态的基础)
+        // virtual: allows subclasses to override (the basis of polymorphism)
         public virtual void Introduce()
         {
             Console.WriteLine($"Hi, I'm {Name}.");
         }
     }
 
-    // 继承: Tester 继承 Person
+    // Inheritance: Tester inherits Person
     class Tester : Person
     {
         public Tester(string name, int level) : base(name, level) { }
 
-        // override: 重写父类方法
+        // override: replaces the base-class method
         public override void Introduce()
         {
             Console.WriteLine($"Hi, I'm {Name}, a QA Tester, skill level {Level}/10.");
@@ -202,7 +202,7 @@ namespace CSharpPractice
         }
     }
 
-    // 接口: 只定义方法签名, 不实现
+    // Interface: defines method signatures only, no implementation
     interface IAutomation
     {
         void RunTest(string testName);
@@ -216,7 +216,7 @@ namespace CSharpPractice
         }
     }
 
-    // 抽象类: 不能直接 new, 子类必须实现抽象方法
+    // Abstract class: cannot be instantiated directly; subclasses must implement the abstract methods
     abstract class Shape
     {
         public abstract double Area();
