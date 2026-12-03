@@ -157,7 +157,7 @@ await Expect(page.Locator(".flash")).ToBeVisibleAsync(new() { Timeout = 10000 })
 ## Browser contexts — isolation
 
 A new context per test means no shared cookies, local storage, or login
-state between tests. That is how `Steps/Hooks.cs` in this repo works: one
+state between tests. That is how `Core/Hooks.cs` in this repo works: one
 context and one page per scenario, closed in `[AfterScenario]`.
 
 ```csharp
@@ -214,7 +214,7 @@ Inspector; `page.PauseAsync()` drops a breakpoint in the Inspector;
 
 - There is **no official Playwright Test runner for C#** (unlike
   TypeScript). Use NUnit (this repo), MSTest, or xUnit, and manage the
-  browser lifecycle in setup/teardown — see `Steps/Hooks.cs`.
+  browser lifecycle in setup/teardown — see `Core/Hooks.cs`.
 - The API is fully async: every action returns a `Task`, so `await` it.
 - `IPage` is the workhorse — most code touches the page and its locators,
   not the browser or context directly.

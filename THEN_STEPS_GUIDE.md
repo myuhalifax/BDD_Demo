@@ -39,19 +39,23 @@ public async Task ThenIShouldSeeTheSecureArea(string result)
     if (result.Contains("not"))
     {
         // Login failed
-        await Page.Locator(".flash.error").WaitForAsync(new LocatorWaitForOptions { Timeout = 60000 });
-        var errorMessage = await Page.TextContentAsync(".flash.error");
+        var errorMessage = await LoginPage.GetErrorMessageAsync();
         errorMessage.Should().Contain("Your username is invalid!");
     }
     else
     {
         // Login succeeded
-        await Page.WaitForURLAsync("**/secure", new PageWaitForURLOptions { Timeout = 60000 });
-        var successMessage = await Page.Locator(".flash.success").TextContentAsync();
+        await LoginPage.WaitForSecureUrlAsync();
+        var successMessage = await LoginPage.GetSuccessMessageAsync();
         successMessage.Should().Contain("You logged into a secure area!");
     }
 }
 ```
+
+The step itself holds no selectors — it calls the `LoginPage` page object
+(`Pages/LoginPage.cs`), which owns the locators (`.flash.success`,
+`.flash.error`) and the waits. If the page markup changes, only the page
+object changes.
 
 ### Part 1: decide success or failure
 
@@ -70,20 +74,20 @@ out. That exact bug happened here and was fixed by reordering the check.
 
 ### Part 2: the success branch — locate, read, assert
 
-1. **Wait:** `WaitForURLAsync("**/secure")` — wait for the browser to
-   navigate to the secure area after login.
-2. **Locate + read:** `Page.Locator(".flash.success").TextContentAsync()` —
-   find the green success banner and read its text.
+1. **Wait:** `LoginPage.WaitForSecureUrlAsync()` — waits for the browser to
+   navigate to the secure area after login (inside: `WaitForURLAsync`
+   with a 60-second timeout).
+2. **Locate + read:** `LoginPage.GetSuccessMessageAsync()` — finds the green
+   success banner (`.flash.success`) and reads its text.
 3. **Assert:** `successMessage.Should().Contain("You logged into a secure area!")`
    — FluentAssertions verifies the expected text is present.
 
 ### Part 3: the failure branch — locate, read, assert
 
-1. **Wait:** `Page.Locator(".flash.error").WaitForAsync()` — wait for the
-   red error banner to appear (a wrong login never navigates, so there is no
-   URL to wait for).
-2. **Read:** `Page.TextContentAsync(".flash.error")` — read the error text.
-3. **Assert:** `errorMessage.Should().Contain("Your username is invalid!")`.
+1. **Wait + read:** `LoginPage.GetErrorMessageAsync()` — waits for the red
+   error banner (`.flash.error`) to appear, then reads its text. A wrong
+   login never navigates, so there is no URL to wait for.
+2. **Assert:** `errorMessage.Should().Contain("Your username is invalid!")`.
 
 Notice the symmetry: both branches follow the same three moves —
 **wait → locate/read → assert**. Only the element and the expected text

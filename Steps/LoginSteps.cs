@@ -2,6 +2,7 @@ using TechTalk.SpecFlow;
 using Microsoft.Playwright;
 using System.Threading.Tasks;
 using FluentAssertions;
+using BDD_Demo.Pages;
 
 namespace BDD_Demo.Steps
 {
@@ -18,10 +19,14 @@ namespace BDD_Demo.Steps
         // The shared browser for this scenario, taken from the context box.
         private IPage Page => _scenarioContext.Get<IPage>("Page");
 
+        // The page object for this feature. Steps talk to the page object,
+        // never to selectors directly.
+        private LoginPage LoginPage => new LoginPage(Page);
+
         [Given(@"I navigate to the herokuapp login page")]
         public async Task GivenINavigateToTheHerokuappLoginPage()
         {
-            await Page.GotoAsync("https://the-internet.herokuapp.com/login");
+            await LoginPage.GoToAsync();
         }
 
         [When(@"I enter username '(.*)' and password '(.*)'")]
@@ -31,9 +36,7 @@ namespace BDD_Demo.Steps
             _scenarioContext.Set(username, "Username");
             _scenarioContext.Set(password, "Password");
 
-            await Page.Locator("#username").FillAsync(username);
-            await Page.Locator("#password").FillAsync(password);
-            await Page.Locator("button[type='submit']").ClickAsync();
+            await LoginPage.LoginAsync(username, password);
         }
 
         [Then(@"I should (.*) the secure area")]
@@ -45,15 +48,14 @@ namespace BDD_Demo.Steps
             if (result.Contains("not"))
             {
                 // Login failed
-                await Page.Locator(".flash.error").WaitForAsync(new LocatorWaitForOptions { Timeout = 60000 });
-                var errorMessage = await Page.TextContentAsync(".flash.error");
+                var errorMessage = await LoginPage.GetErrorMessageAsync();
                 errorMessage.Should().Contain("Your username is invalid!");
             }
             else
             {
                 // Login succeeded
-                await Page.WaitForURLAsync("**/secure", new PageWaitForURLOptions { Timeout = 60000 });
-                var successMessage = await Page.Locator(".flash.success").TextContentAsync();
+                await LoginPage.WaitForSecureUrlAsync();
+                var successMessage = await LoginPage.GetSuccessMessageAsync();
                 successMessage.Should().Contain("You logged into a secure area!");
             }
             // No browser cleanup here — Hooks.AfterScenario closes it.
