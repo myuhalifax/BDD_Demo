@@ -14,8 +14,9 @@ namespace BDD_Demo.Data
     /// </summary>
     public static class TestData
     {
-        // Site
-        public const string BaseUrl = "https://the-internet.herokuapp.com";
+        // Site — the base URL comes from the selected environment
+        // (see Environments.cs; pick one with TEST_ENV, default Test).
+        public static string BaseUrl => Environments.BaseUrl;
         public const string LoginPagePath = "/login";
         public const string CheckboxesPagePath = "/checkboxes";
         public const string SecureUrlPattern = "**/secure";
