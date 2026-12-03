@@ -2,6 +2,7 @@ using TechTalk.SpecFlow;
 using Microsoft.Playwright;
 using System.Threading.Tasks;
 using FluentAssertions;
+using BDD_Demo.Data;
 using BDD_Demo.Pages;
 
 namespace BDD_Demo.Steps
@@ -49,14 +50,14 @@ namespace BDD_Demo.Steps
             {
                 // Login failed
                 var errorMessage = await LoginPage.GetErrorMessageAsync();
-                errorMessage.Should().Contain("Your username is invalid!");
+                errorMessage.Should().Contain(TestData.InvalidUsernameMessage);
             }
             else
             {
                 // Login succeeded
                 await LoginPage.WaitForSecureUrlAsync();
                 var successMessage = await LoginPage.GetSuccessMessageAsync();
-                successMessage.Should().Contain("You logged into a secure area!");
+                successMessage.Should().Contain(TestData.SuccessMessage);
             }
             // No browser cleanup here — Hooks.AfterScenario closes it.
         }

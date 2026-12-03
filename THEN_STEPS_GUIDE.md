@@ -40,22 +40,24 @@ public async Task ThenIShouldSeeTheSecureArea(string result)
     {
         // Login failed
         var errorMessage = await LoginPage.GetErrorMessageAsync();
-        errorMessage.Should().Contain("Your username is invalid!");
+        errorMessage.Should().Contain(TestData.InvalidUsernameMessage);
     }
     else
     {
         // Login succeeded
         await LoginPage.WaitForSecureUrlAsync();
         var successMessage = await LoginPage.GetSuccessMessageAsync();
-        successMessage.Should().Contain("You logged into a secure area!");
+        successMessage.Should().Contain(TestData.SuccessMessage);
     }
 }
 ```
 
-The step itself holds no selectors — it calls the `LoginPage` page object
-(`Pages/LoginPage.cs`), which owns the locators (`.flash.success`,
-`.flash.error`) and the waits. If the page markup changes, only the page
-object changes.
+The step itself holds no selectors and no hardcoded data — it calls the
+`LoginPage` page object (`Pages/LoginPage.cs`), which owns the locators
+(`.flash.success`, `.flash.error`) and the waits, while the expected
+messages live in `Data/TestData.cs`. If the page markup changes, only the
+page object changes; if an expected message changes, only the data class
+changes.
 
 ### Part 1: decide success or failure
 

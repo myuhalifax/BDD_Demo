@@ -1,5 +1,6 @@
 using Microsoft.Playwright;
 using System.Threading.Tasks;
+using BDD_Demo.Data;
 
 namespace BDD_Demo.Pages
 {
@@ -27,7 +28,7 @@ namespace BDD_Demo.Pages
 
         public async Task GoToAsync()
         {
-            await _page.GotoAsync("https://the-internet.herokuapp.com/login");
+            await _page.GotoAsync(TestData.BaseUrl + TestData.LoginPagePath);
         }
 
         public async Task LoginAsync(string username, string password)
@@ -39,7 +40,7 @@ namespace BDD_Demo.Pages
 
         public async Task WaitForSecureUrlAsync()
         {
-            await _page.WaitForURLAsync("**/secure", new PageWaitForURLOptions { Timeout = 60000 });
+            await _page.WaitForURLAsync(TestData.SecureUrlPattern, new PageWaitForURLOptions { Timeout = TestData.SlowSiteTimeoutMs });
         }
 
         public async Task<string?> GetSuccessMessageAsync()
@@ -49,7 +50,7 @@ namespace BDD_Demo.Pages
 
         public async Task<string?> GetErrorMessageAsync()
         {
-            await ErrorFlash.WaitForAsync(new LocatorWaitForOptions { Timeout = 60000 });
+            await ErrorFlash.WaitForAsync(new LocatorWaitForOptions { Timeout = TestData.SlowSiteTimeoutMs });
             return await _page.TextContentAsync(".flash.error");
         }
     }

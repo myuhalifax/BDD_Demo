@@ -1,5 +1,6 @@
 using Microsoft.Playwright;
 using System.Threading.Tasks;
+using BDD_Demo.Data;
 
 namespace BDD_Demo.Pages
 {
@@ -23,7 +24,7 @@ namespace BDD_Demo.Pages
 
         public async Task GoToAsync()
         {
-            await _page.GotoAsync("https://the-internet.herokuapp.com/checkboxes");
+            await _page.GotoAsync(TestData.BaseUrl + TestData.CheckboxesPagePath);
         }
 
         public async Task CheckFirstAsync()

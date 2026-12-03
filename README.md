@@ -4,11 +4,12 @@ A minimal behavior-driven (BDD) test automation demo in **C# + SpecFlow + Gherki
 
 ## What's inside
 
-Four layers, top to bottom:
+Five layers, top to bottom:
 
 - `Features/` — Gherkin scenarios (Given / When / Then), business-readable
 - `Steps/` — C# step definitions binding Gherkin steps to page objects
 - `Pages/` — Page Objects: all locators and page methods live here, steps never touch a selector directly
+- `Data/` — test data only: URLs, timeouts, expected messages — separate from business logic
 - `Core/` — framework plumbing: `Hooks.cs` starts one fresh browser per scenario and tears it down afterwards
 
 ## Tech stack
