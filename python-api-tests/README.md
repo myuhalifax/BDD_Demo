@@ -58,3 +58,9 @@ RUN_LIVE_API_TESTS=1 pytest -v
 - **Reconciliation as a first-class check** — row counts alone do not
   prove data landed correctly; missing, extra, and duplicate records
   each need their own check.
+
+## Related notes
+
+- [`../python-automation-notes/`](../python-automation-notes/) — Python
+  automation notes: data structures, JSON handling, reconciliation
+  patterns, and the requests/pytest working pattern behind this module.
